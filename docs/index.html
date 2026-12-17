@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusPulse — Autonomic Coherence &amp; Adaptive Breathing Companion</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to main workspace</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true">FP</div>
+      <div>
+        <h1>FocusPulse</h1>
+        <p class="subtitle">Contactless Autonomic Coherence &amp; Ergonomic Pacer · Presage SmartSpectra SDK</p>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span id="mode-badge" class="mode-badge mode-checking" role="status" aria-live="polite">
+        Checking runtime...
+      </span>
+      <button id="btn-open-consent" class="btn btn-secondary" type="button">Consent &amp; Privacy</button>
+      <button id="btn-export-session" class="btn btn-secondary" type="button">Export JSON</button>
+      <button id="btn-purge-session" class="btn btn-danger" type="button" title="Keyboard shortcut: P">
+        Purge Local Session
+      </button>
+    </div>
+  </header>
+
+  <section id="diagnostics-banner" class="diagnostics-banner" aria-live="polite">
+    <div class="diag-content">
+      <strong id="diag-title">Initializing diagnostics...</strong>
+      <p id="diag-detail"></p>
+    </div>
+    <div class="diag-controls">
+      <label class="select-wrap" for="input-mode-select">
+        <span>Input</span>
+        <select id="input-mode-select">
+          <option value="camera">Native SDK Camera (useCamera)</option>
+          <option value="custom">Browser Frame Bridge (useCustomInput)</option>
+        </select>
+      </label>
+      <button id="btn-start-live" class="btn btn-primary" type="button" disabled>Start Live SDK</button>
+      <button id="btn-stop-live" class="btn btn-secondary" type="button" disabled>Stop</button>
+      <button id="btn-toggle-sim" class="btn btn-accent" type="button">Start Preview Simulation (Non-SDK)</button>
+    </div>
+  </section>
+
+  <section id="microbreak-alert" class="microbreak-alert hidden" role="alert" aria-live="assertive">
+    <div>
+      <strong id="microbreak-title">Ergonomic Micro-Break Recommended</strong>
+      <p id="microbreak-prompt"></p>
+    </div>
+    <div class="microbreak-actions">
+      <span id="microbreak-timer" class="microbreak-timer">01:30</span>
+      <button id="btn-dismiss-break" class="btn btn-secondary" type="button">Dismiss</button>
+    </div>
+  </section>
+
+  <main id="main-workspace" class="workspace-grid">
+    <section class="panel vitals-panel" aria-labelledby="vitals-heading">
+      <div class="panel-header">
+        <h2 id="vitals-heading">Live Physiological Signals</h2>
+        <span id="validation-chip" class="chip chip-neutral">Validation: Idle</span>
+      </div>
+
+      <div class="gauges-grid">
+        <article class="gauge-card">
+          <span class="gauge-label">Pulse Rate</span>
+          <div class="gauge-value-row">
+            <span id="val-pulse" class="gauge-value">--</span>
+            <span class="gauge-unit">bpm</span>
+          </div>
+          <span id="conf-pulse" class="gauge-meta">Confidence: --</span>
+        </article>
+
+        <article class="gauge-card">
+          <span class="gauge-label">Breathing Rate</span>
+          <div class="gauge-value-row">
+            <span id="val-breath" class="gauge-value">--</span>
+            <span class="gauge-unit">br/min</span>
+          </div>
+          <span id="conf-breath" class="gauge-meta">Confidence: --</span>
+        </article>
+
+        <article class="gauge-card">
+          <span class="gauge-label">HRV (RMSSD)</span>
+          <div class="gauge-value-row">
+            <span id="val-hrv" class="gauge-value">--</span>
+            <span class="gauge-unit">ms</span>
+          </div>
+          <span id="conf-hrv" class="gauge-meta">Baevsky: --</span>
+        </article>
+
+        <article class="gauge-card">
+          <span class="gauge-label">Autonomic Coherence</span>
+          <div class="gauge-value-row">
+            <span id="val-coherence" class="gauge-value">--</span>
+            <span class="gauge-unit">/ 100</span>
+          </div>
+          <span id="val-fatigue" class="gauge-meta">Fatigue Index: --</span>
+        </article>
+      </div>
+
+      <div class="chart-wrap">
+        <div class="chart-header">
+          <h3>Rolling Signal Timeline</h3>
+          <div class="chart-legend">
+            <span><i class="dot dot-pulse"></i>Pulse (bpm)</span>
+            <span><i class="dot dot-breath"></i>Breathing (br/min)</span>
+            <span><i class="dot dot-coherence"></i>Coherence (/100)</span>
+          </div>
+        </div>
+        <canvas id="timeline-chart" width="760" height="240" aria-label="Rolling physiological timeline chart"></canvas>
+      </div>
+
+      <div class="camera-bridge-row">
+        <video id="bridge-video" class="bridge-video hidden" playsinline muted></video>
+        <div class="local-storage-pill">
+          <strong>Local-Only Storage:</strong>
+          <span id="storage-summary">0 samples in volatile RAM · 0 bytes uploaded</span>
+        </div>
+        <button id="btn-test-break" class="btn btn-secondary btn-sm" type="button">Trigger Micro-Break Check</button>
+      </div>
+    </section>
+
+    <section class="panel pacer-panel" aria-labelledby="pacer-heading">
+      <div class="panel-header">
+        <h2 id="pacer-heading">Adaptive Guided-Breathing Pacer</h2>
+        <span id="pacer-mode-badge" class="chip chip-teal">Balanced Focus</span>
+      </div>
+
+      <div class="pacer-stage">
+        <div id="pacer-orb" class="pacer-orb" aria-hidden="true">
+          <div class="pacer-inner">
+            <span id="pacer-phase-label" class="pacer-phase">Ready</span>
+            <span id="pacer-phase-sec" class="pacer-sec">4.0s</span>
+          </div>
+        </div>
+        <p id="pacer-sr-cue" class="sr-only" aria-live="polite"></p>
+      </div>
+
+      <div class="pacer-metrics">
+        <div class="cadence-pill">
+          <span>Inhale</span>
+          <strong id="cadence-inhale">4.0s</strong>
+        </div>
+        <div class="cadence-pill">
+          <span>Hold</span>
+          <strong id="cadence-hold">0.5s</strong>
+        </div>
+        <div class="cadence-pill">
+          <span>Exhale</span>
+          <strong id="cadence-exhale">4.5s</strong>
+        </div>
+        <div class="cadence-pill">
+          <span>Target</span>
+          <strong id="cadence-bpm">6.3 br/m</strong>
+        </div>
+      </div>
+
+      <p id="pacer-rationale" class="pacer-rationale">
+        Cadence adapts automatically when breathing rate rises or HRV strain thresholds trigger.
+      </p>
+
+      <div class="pacer-controls">
+        <button id="btn-pacer-toggle" class="btn btn-primary" type="button" title="Keyboard shortcut: Space">
+          Start Pacer
+        </button>
+        <label class="checkbox-inline">
+          <input id="chk-audio-cue" type="checkbox">
+          <span>Gentle audio cue (chime)</span>
+        </label>
+      </div>
+
+      <div class="sdk-diag-box">
+        <h3>Runtime Diagnostics</h3>
+        <dl class="diag-list">
+          <div><dt>SDK Package</dt><dd id="diag-sdk-version">Static preview</dd></div>
+          <div><dt>Platform</dt><dd id="diag-platform">Browser</dd></div>
+          <div><dt>API Key</dt><dd id="diag-apikey">Checking...</dd></div>
+          <div><dt>Consent</dt><dd id="diag-consent">Not granted</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-note">
+    <p>
+      <strong>Non-Medical Wellness &amp; Accessibility Tool:</strong> FocusPulse uses Presage SmartSpectra contactless
+      vitals estimates for ergonomic pacing and focus hygiene only. It is not a medical device and makes zero diagnostic claims.
+    </p>
+  </footer>
+
+  <!-- Explicit Opt-In Camera Consent Gate Modal -->
+  <div id="consent-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="consent-title">
+    <div class="modal-card">
+      <h2 id="consent-title">Camera &amp; Biometric Consent Gate</h2>
+      <p class="modal-intro">
+        Before FocusPulse activates a camera or frame-bridge stream, review and explicitly opt in to local data handling:
+      </p>
+
+      <ul class="consent-facts">
+        <li><strong>Local Frame Processing:</strong> Video frames are analyzed locally on your machine via Presage SmartSpectra SDK. FocusPulse never uploads raw video or frames to a third-party backend.</li>
+        <li><strong>Volatile Session Storage:</strong> Pulse, breathing, and HRV samples stay strictly in local memory and purge immediately when you click <em>Purge Local Session</em> or close the session.</li>
+        <li><strong>Zero Medical Diagnosis:</strong> Metrics are for ergonomic pacing and wellness awareness only, not medical screening or diagnosis.</li>
+      </ul>
+
+      <div class="consent-checks">
+        <label class="consent-check">
+          <input id="chk-consent-local" type="checkbox">
+          <span>I consent to local camera/frame processing for contactless pulse, breathing, and HRV estimation.</span>
+        </label>
+        <label class="consent-check">
+          <input id="chk-consent-nonmedical" type="checkbox">
+          <span>I understand FocusPulse is a non-medical ergonomic/wellbeing tool.</span>
+        </label>
+        <label class="consent-check">
+          <input id="chk-sdk-telemetry" type="checkbox">
+          <span>Opt in to Presage SDK aggregate operational telemetry (leave unchecked to opt out: <code>enableTelemetry: false</code>; no raw frames or vitals are ever sent).</span>
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="btn-consent-cancel" class="btn btn-secondary" type="button">Cancel / Stay in Preview</button>
+        <button id="btn-consent-grant" class="btn btn-primary" type="button" disabled>
+          Grant Local Session Consent
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

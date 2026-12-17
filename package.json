@@ -1,0 +1,29 @@
+{
+  "name": "focuspulse-smartspectra",
+  "version": "1.0.0",
+  "description": "FocusPulse — Contactless developer fatigue, autonomic coherence, and adaptive guided-breathing companion powered by Presage SmartSpectra SDK.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/*.test.js",
+    "verify:sdk": "node -e \"import('@smartspectra/node-sdk').then(m => { console.log({ version: m.SmartSpectraSDK.version, platform: process.platform + '-' + process.arch, cameras: m.SmartSpectraSDK.availableCameras().length }); })\""
+  },
+  "keywords": [
+    "smartspectra",
+    "presage",
+    "hrv",
+    "breathing",
+    "wellbeing",
+    "accessibility",
+    "nodejs"
+  ],
+  "author": "FocusPulse",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  }
+}
